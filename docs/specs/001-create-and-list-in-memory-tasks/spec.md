@@ -1,7 +1,7 @@
 ---
 spec_id: 001-create-and-list-in-memory-tasks
 title: Create and list in-memory tasks
-status: building
+status: done
 priority: P1
 shape: service-python
 ---
@@ -67,3 +67,4 @@ As a task board user, I want to list all tasks I created, so that I can see what
 - 2026-12-13 open question on authentication answered (no auth): added AC-001.8 and the authentication non-goal
 - 2026-12-13 approved
 - 2026-12-13 building
+- 2026-12-13 done
