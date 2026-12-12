@@ -26,7 +26,7 @@ As a task board user, I want to list all tasks I created, so that I can see what
 - **AC-001.4** Given the service is running, when a client sends `POST /tasks` with a `due_date` that is not a calendar date in `YYYY-MM-DD` form (for example `"2027-02-30"`, `"tomorrow"` or `"2027-01-15T10:00:00"`), then the response is 422 naming the `due_date` field, and no task is created.
 - **AC-001.5** Given tasks "A", "B" and "C" were created in that order, when a client sends `GET /tasks`, then the response is 200 with a JSON array of exactly those three tasks, in creation order, each with the `id`, `title` and `due_date` returned when it was created.
 - **AC-001.6** Given no task was created since the service started, when a client sends `GET /tasks`, then the response is 200 with an empty JSON array `[]`.
-- **AC-001.7** Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`.
+- ~~**AC-001.7**~~ superseded by AC-002.1 on 2026-12-13: Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`.
 - **AC-001.8** Given a client that sends no credentials or authorization header, when it sends `POST /tasks` with a valid body or `GET /tasks`, then the response is 201 or 200 respectively, never 401 or 403.
 
 ## Non-goals
@@ -68,3 +68,4 @@ As a task board user, I want to list all tasks I created, so that I can see what
 - 2026-12-13 approved
 - 2026-12-13 building
 - 2026-12-13 done
+- 2026-12-13 AC-001.7 superseded by AC-002.1
