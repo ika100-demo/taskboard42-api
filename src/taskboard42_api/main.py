@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from . import __version__
 from .logging_config import configure_logging
 from .metrics import MetricsMiddleware
+from .tasks import TaskStore, router
 from .tracing import configure_tracing, tracing_enabled
 
 configure_logging(level=os.environ.get("LOG_LEVEL", "INFO"))
@@ -23,6 +24,8 @@ app = FastAPI(title="taskboard42-api", version=__version__)
 app.add_middleware(MetricsMiddleware)
 if tracing_enabled():
     FastAPIInstrumentor.instrument_app(app)
+app.state.task_store = TaskStore()
+app.include_router(router)
 
 
 class HealthResponse(BaseModel):
