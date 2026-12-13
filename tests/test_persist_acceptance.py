@@ -80,8 +80,26 @@ def test_unreachable_database_answers_503(make_client) -> None:  # AC-002.4
         g = c.get("/tasks")
         assert g.status_code == 503
         assert g.json() == UNAVAILABLE
+        assert g.headers["content-type"].startswith("application/json")
+        assert p.headers["content-type"].startswith("application/json")
         assert time.monotonic() - start < 5
         assert c.get("/ready").status_code == 503
+        assert c.get("/health").status_code == 200
+
+
+def test_hanging_database_answers_503(make_client, db_proxy) -> None:  # AC-002.4
+    db_proxy.hang()
+    with make_client(db_proxy.url) as c:
+        start = time.monotonic()
+        p = c.post("/tasks", json={"title": "Hang"})
+        assert p.status_code == 503
+        assert p.json() == UNAVAILABLE
+        assert time.monotonic() - start < 5
+        start = time.monotonic()
+        g = c.get("/tasks")
+        assert g.status_code == 503
+        assert g.json() == UNAVAILABLE
+        assert time.monotonic() - start < 5
         assert c.get("/health").status_code == 200
 
 

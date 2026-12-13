@@ -68,6 +68,7 @@ class DbProxy:
         self._lock = threading.Lock()
         self._conns: list[socket.socket] = []
         self._accepting = True
+        self._hanging = False
         self._closed = False
         self._srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -88,6 +89,9 @@ class DbProxy:
                 return
             with self._lock:
                 accepting = self._accepting
+                if self._hanging:
+                    self._conns.append(conn)  # held open, nothing forwarded
+                    continue
             if not accepting:
                 conn.close()
                 continue
@@ -125,9 +129,16 @@ class DbProxy:
                 s.close()
 
     def restore(self) -> None:
-        """Accept connections again."""
+        """Accept and forward connections again."""
         with self._lock:
             self._accepting = True
+            self._hanging = False
+
+    def hang(self) -> None:
+        """Accept new connections but forward nothing (a database that hangs)."""
+        with self._lock:
+            self._accepting = True
+            self._hanging = True
 
     def close(self) -> None:
         self._closed = True
