@@ -9,6 +9,15 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `8080` | HTTP port the service listens on. |
 | `LOG_LEVEL` | `INFO` | Logging level. One of `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 
+## Database
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATABASE_URL` | _(none)_ | Postgres conninfo, `postgresql://user:pass@host:5432/postgres`; injected by `uses: postgres`. A `+driver` suffix in the scheme is stripped. Never logged. <!-- pragma: allowlist secret --> |
+| `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | _(none)_ | libpq settings, used when `DATABASE_URL` is unset or empty. |
+
+Fixed timeouts: connect 3 s, statement 3 s, readiness check 2 s.
+
 ## Observability
 
 | Variable | Default | Description |

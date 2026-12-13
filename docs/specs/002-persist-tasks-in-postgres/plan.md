@@ -24,6 +24,7 @@ tasks:
     covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.4, AC-002.5, AC-002.6]
     parallel_safe: false
     depends_on: [t2]
+    done: true
   - id: t4
     title: Add read-only smoke check for GET /ready
     files: [tests/test_smoke_ready.py]
