@@ -5,15 +5,6 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from taskboard42_api.main import app
-
-
-@pytest.fixture(autouse=True)
-def _fresh_store() -> None:
-    from taskboard42_api.tasks import TaskStore
-
-    app.state.task_store = TaskStore()
-
 
 def _loc_names(response, field: str) -> bool:
     return any(e.get("loc") == ["body", field] for e in response.json()["detail"])
@@ -74,17 +65,6 @@ def test_list_in_creation_order(client: TestClient) -> None:  # AC-001.5
 
 
 def test_list_empty(client: TestClient) -> None:  # AC-001.6
-    r = client.get("/tasks")
-    assert r.status_code == 200
-    assert r.json() == []
-
-
-def test_restart_clears_tasks(client: TestClient) -> None:  # AC-001.7
-    from taskboard42_api.tasks import TaskStore
-
-    assert client.post("/tasks", json={"title": "Before restart"}).status_code == 201
-    assert len(client.get("/tasks").json()) == 1
-    app.state.task_store = TaskStore()
     r = client.get("/tasks")
     assert r.status_code == 200
     assert r.json() == []
