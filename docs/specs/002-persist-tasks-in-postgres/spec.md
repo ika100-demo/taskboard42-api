@@ -1,7 +1,7 @@
 ---
 spec_id: 002-persist-tasks-in-postgres
 title: Persist tasks in Postgres
-status: building
+status: done
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard42-gitops:001-persistent-tasks-in-postgres-with-web
@@ -155,3 +155,4 @@ The in-memory TaskStore is replaced, not kept as a fallback. Tasks in memory at 
 - 2026-12-13 created from the system plan, with its criteria (spec 147)
 - 2026-12-13 approved
 - 2026-12-13 building
+- 2026-12-13 done
