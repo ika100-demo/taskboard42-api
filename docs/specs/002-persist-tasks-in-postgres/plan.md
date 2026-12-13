@@ -17,6 +17,7 @@ tasks:
     covers: [AC-002.2, AC-002.4, AC-002.5]
     parallel_safe: false
     depends_on: [t1]
+    done: true
   - id: t3
     title: Back TaskStore with Postgres, add the app factory, 503 handler and DB readiness
     files: [src/taskboard42_api/tasks.py, src/taskboard42_api/main.py, tests/conftest.py, tests/test_task_store.py, docs/env-vars.md]
