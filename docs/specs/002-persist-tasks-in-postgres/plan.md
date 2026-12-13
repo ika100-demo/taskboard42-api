@@ -10,6 +10,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add db module (pool, schema, ping, StorageUnavailable) and the Postgres test fixtures
     files: [src/taskboard42_api/db.py, tests/test_db.py, tests/conftest.py, docs/project-notes.md]
