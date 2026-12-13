@@ -29,6 +29,7 @@ tasks:
     covers: []
     parallel_safe: true
     depends_on: []
+    done: true
 ---
 
 # Plan — 002 Persist tasks in Postgres
